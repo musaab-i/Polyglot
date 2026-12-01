@@ -1,4 +1,3 @@
-
 from dataclasses import dataclass
 from random import shuffle
 from drafter import *
@@ -37,18 +36,23 @@ set_website_framed(False)
 #    Link() creates a clickable link that takes the user to another
 #    page or route in the website.
 #
-# 5. Tuples
+# 5. Paragraph()
+#    Paragraph() displays content as a separate paragraph on the page.
+#    In this website, it is used to place each navigation link on its
+#    own line so that the links are easier to read and distinguish.
+#
+# 6. Tuples
 #    A tuple stores multiple values together, similar to a list.
 #    Unlike a list, a tuple cannot be changed after it is created.
 #    In this website, a tuple is used to check several punctuation
 #    marks in the normalize_answer() function.
 #
-# 6. .copy()
+# 7. .copy()
 #    copy() creates a separate copy of a list. This allows the
 #    program to rearrange the copied list without changing the
 #    original list.
 #
-# 7. .extend()
+# 8. .extend()
 #    extend() adds all the elements from one list to another list.
 #    It is used to combine vocabulary groups into one larger list.
 #
@@ -794,30 +798,34 @@ def create_initial_state() -> State:
 # ============================================================
 
 def navigation(current_page: str) -> list:
-    """Create links to useful pages except the current page.
+    """Create clearly separated links to useful pages except the current page.
 
     Args:
         current_page (str): Name of the page currently displayed.
 
     Returns:
-        list: Navigation links to other pages.
+        list: Navigation links, each displayed in its own paragraph.
     """
     links = []
 
     if current_page != "index":
-        links.append(Link("Home", "index"))
+        links.append(Paragraph(Link("Home", "index")))
 
     if current_page != "translation":
-        links.append(Link("Translation Practice", "translation"))
+        links.append(
+            Paragraph(Link("Translation Practice", "translation"))
+        )
 
     if current_page != "challenge":
-        links.append(Link("Vocabulary Challenge", "challenge"))
+        links.append(
+            Paragraph(Link("Vocabulary Challenge", "challenge"))
+        )
 
     if current_page != "dictionary":
-        links.append(Link("Dictionary", "dictionary"))
+        links.append(Paragraph(Link("Dictionary", "dictionary")))
 
     if current_page != "mistakes":
-        links.append(Link("Study Mistakes", "mistakes"))
+        links.append(Paragraph(Link("Study Mistakes", "mistakes")))
 
     return links
 
@@ -1774,4 +1782,3 @@ start_server(
     create_initial_state(),
     site_title="Polyglot Language Learning Website"
 )
-
